@@ -182,12 +182,16 @@ footer{border-top:1px solid #121317;padding:40px 0 56px;color:var(--dim);font-si
 .limits li{color:var(--muted)}
 .get{grid-template-columns:repeat(3,1fr)}@media (max-width:720px){.get{grid-template-columns:1fr}}
 .grid3{grid-template-columns:repeat(2,1fr)}@media (max-width:860px){.grid3{grid-template-columns:1fr}}
+.beta{font:700 10.5px/1 var(--hf);letter-spacing:.12em;color:#f5b800;border:1px solid rgba(245,184,0,.6);border-radius:99px;padding:4px 8px}
+.small-amounts{margin:0;padding:8px 16px;text-align:center;font-size:13px;line-height:1.4;color:var(--muted);border-bottom:1px solid #121317}
+.disclosure{flex-basis:100%;color:#a9a69c}
 </style>
 </head>
 <body>
 <aside class="bwx-strip" aria-label="bWalletX"><a href="https://bwalletx.com"><svg viewBox="23 8 74 100" aria-hidden="true" focusable="false"><defs><linearGradient id="bwx-g" gradientUnits="userSpaceOnUse" x1="0" y1="12" x2="0" y2="105"><stop offset="0" stop-color="#FFE58A"/><stop offset=".55" stop-color="#FFD24D"/><stop offset="1" stop-color="#C98F00"/></linearGradient><mask id="bwx-m"><rect width="140" height="140" fill="#fff"/><circle cx="60" cy="72" r="15" fill="#000"/></mask></defs><g fill="url(#bwx-g)" mask="url(#bwx-m)"><polygon points="45,12 45,76 27,76 27,30"/><circle cx="60" cy="72" r="33"/></g></svg><span>Part of <b>bWalletX</b></span><span class="bwx-go" aria-hidden="true">&rarr;</span></a></aside>
+<p class="small-amounts">Beta: use small amounts</p>
 <header class="wrap nav">
-  <a class="brand" href="/" aria-label="bVaultX home"><img src="/logo.svg" alt="" width="22" height="30"><span>bVault<span class="gold">X</span></span></a>
+  <a class="brand" href="/" aria-label="bVaultX home"><img src="/logo.svg" alt="" width="22" height="30"><span>bVault<span class="gold">X</span></span><span class="beta" aria-label="Beta">BETA</span></a>
   <nav class="nav-links" aria-label="Main">
     <a class="hide-s" href="#how">How it works</a>
     <a class="hide-s" href="#assets">What you can pass on</a>
@@ -316,8 +320,10 @@ footer{border-top:1px solid #121317;padding:40px 0 56px;color:var(--dim);font-si
     <h2>Before you rely on it.</h2>
     <ul class="limits">
       <li><b>Slices have no waiting period</b>Any two people with slices can open the secret today. If those are your 12 words, they can open your wallet today. For a delay, use Passing on.</li>
-      <li><b>Missing your check-in counts</b>The lock can’t tell why you went quiet. Choose a gap you’ll never miss by accident, and set yourself a reminder.</li>
-      <li><b>Your heirs need their own wallets</b>If two of the three lose theirs, only the first heir can still claim, and only if theirs is the one left.</li>
+      <li><b>Slices can’t be cancelled</b>Old slices keep working, and they open every secret and paper you sealed with that same set. If you change who you trust, make a new set, seal everything again and ask for the old cards back.</li>
+      <li><b>Missing your check-in counts</b>The lock can’t tell why you went quiet. Choose a gap you’ll never miss by accident, and set yourself a reminder. Each lock needs its own check-in and costs a small network fee.</li>
+      <li><b>Your heirs need their own wallets</b>Their own 12 words bring their heir key back. If two of the three lose theirs for good, only the first heir can still claim, and only if theirs is the one left.</li>
+      <li><b>Changing heirs means starting again</b>A check-in keeps the same three people. To change them, move the coins back to your wallet and make a new plan.</li>
       <li><b>It isn’t a will</b>Holding the keys and being legally entitled are different things. Tell your lawyer what you’ve set up and mention it in your will.</li>
       <li><b>Slices bring back the secret, not everything</b>12 words restore the keys they made. They may not bring back every setting, name or file in your wallet.</li>
       <li><b>Try it small first</b>Lock a little, check in once, and practise restoring from two slices with the people you chose.</li>
@@ -375,7 +381,7 @@ footer{border-top:1px solid #121317;padding:40px 0 56px;color:var(--dim);font-si
       <a href="https://bwalletx.com/privacy">Privacy</a>
       <a href="https://bwalletx.com/terms">Terms</a>
     </nav>
-    <span>By The Bitcoin Corporation Ltd.</span>
+    <span class="disclosure">bVaultX is run by The Bitcoin Corporation Ltd, registered in England and Wales no. 16735102, Flat 6, 315 Barking Road, London E13 8EE.</span>
   </div>
 </footer>
 <script src="/dates.js"></script>
