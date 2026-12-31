@@ -11,14 +11,14 @@
 <meta property="og:site_name" content="bVaultX">
 <meta property="og:title" content="bVaultX · Lock it. Keep it. Pass it on.">
 <meta property="og:description" content="Lock coins for later or for your heirs, split a secret into key slices, and seal the papers they will need. Your keys, your people.">
-<meta property="og:image" content="https://bvaultx.com/og-bvaultx-v4.png">
+<meta property="og:image" content="https://bvaultx.com/og-bvaultx-v5.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="bVaultX: lock it, keep it, pass it on. A plan with three heirs: yours for as long as you check in, then any two heirs together, then the first heir alone.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="bVaultX · Lock it. Keep it. Pass it on.">
 <meta name="twitter:description" content="Lock coins for later or for your heirs, split a secret into key slices, and seal the papers they will need. Your keys, your people.">
-<meta name="twitter:image" content="https://bvaultx.com/og-bvaultx-v4.png">
+<meta name="twitter:image" content="https://bvaultx.com/og-bvaultx-v5.png">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon-2.png">
@@ -185,6 +185,8 @@ footer{border-top:1px solid #121317;padding:40px 0 56px;color:var(--dim);font-si
 .beta{font:700 10.5px/1 var(--hf);letter-spacing:.12em;color:#f5b800;border:1px solid rgba(245,184,0,.6);border-radius:99px;padding:4px 8px}
 .small-amounts{margin:0;padding:8px 16px;text-align:center;font-size:13px;line-height:1.4;color:var(--muted);border-bottom:1px solid #121317}
 .disclosure{flex-basis:100%;color:#a9a69c}
+.btn .tag{margin-left:2px}.named{margin:18px 0 0}.named a{color:var(--muted);text-underline-offset:4px}.named a:hover{color:var(--ink)}
+.example .tag{margin-right:6px}
 </style>
 </head>
 <body>
@@ -206,12 +208,13 @@ footer{border-top:1px solid #121317;padding:40px 0 56px;color:var(--dim);font-si
     <h1>Lock it.<br>Keep it.<br><span>Pass it on.</span></h1>
     <p class="lede">Lock coins until a date, or for the people who come after you. Split a secret between people you trust. It all happens in your own wallet. We can’t recover your keys, slices or papers, so keep your own copies.</p>
     <div class="ctas">
-      <a class="btn btn-gold" href="https://web.bwalletx.com/m/btrust">Set up passing on</a>
-      <a class="btn btn-ghost" href="#heirs">I’ve been named as an heir</a>
+      <a class="btn btn-gold" href="https://web.bwalletx.com/m/lock">Lock until a date</a>
+      <a class="btn btn-ghost" href="https://web.bwalletx.com/m/btrust">Set up passing on <span class="tag soon">Testing</span></a>
     </div>
-  </div>
+    <p class="named"><a href="#heirs">I’ve been named as an heir</a></p>
+      </div>
   <div class="plan" role="img" aria-label="An example plan for 2.5 BSV with three heirs. While the owner checks in, the coins stay theirs. After twelve months without a check-in, any two of Amara, Tom and Priya can claim together. Six months later Amara can claim alone.">
-    <div class="plan-h"><span>Passing on</span><span class="example">Example</span></div>
+    <div class="plan-h"><span>Passing on</span><span class="example"><span class="tag soon">Testing</span> Example</span></div>
     <span class="amt">2.5<em>BSV</em></span>
     <div class="people"><div><span class="av">A</span>Amara<small>First heir</small></div><div><span class="av">T</span>Tom<small>Heir</small></div><div><span class="av">P</span>Priya<small>Heir</small></div></div>
     <ol class="line"><li><b>Now: yours</b>Move it or check in whenever you like</li><li><b>12 months without a check-in</b>Any two of them can claim, together</li><li><b>6 months after that</b>Amara can claim alone</li></ol>
@@ -241,7 +244,7 @@ footer{border-top:1px solid #121317;padding:40px 0 56px;color:var(--dim);font-si
       <article class="card">
         <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffd24d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></div>
         <h3>Sealed papers</h3>
-        <p>Seal a copy of your will, a deed or a letter with the same key as your slices. The sealed copy isn’t the will: keep the signed original where your executor will find it. Any two people with slices can read sealed papers at any time.</p>
+        <p>Seal a copy of your will, a deed or a letter with the same key as your slices. The sealed copy isn’t the will: keep the signed original where your executor will find it. The sealed file is saved to your device and nowhere else: we don’t get a copy, and it doesn’t go on chain. Its name can still be read, so choose a plain one. Anyone who has the file and two slices can read it, at any time.</p>
       </article>
     </div>
   </div>
@@ -276,7 +279,7 @@ footer{border-top:1px solid #121317;padding:40px 0 56px;color:var(--dim);font-si
       <thead><tr><th scope="col">What you have</th><th scope="col">How it reaches them</th><th scope="col">Today</th></tr></thead>
       <tbody>
         <tr><td>BSV</td><td>Locked for your three heirs with Passing on.</td><td><span class="tag soon">Testing</span></td></tr>
-        <tr><td>Bitcoin, Ether and other coins</td><td>Turn that wallet’s recovery phrase into key slices. The coins stay where they are, and any two people with cards can take them at any time.</td><td><span class="tag live">Live</span></td></tr>
+        <tr><td>Bitcoin, Ether and other coins</td><td>Seal instructions saying where that wallet is and how to reach it. If you do slice a recovery phrase, only do it inside bWalletX on your own device, never on a page you reached from a link, and only if you’d trust any two card holders with all of it today.</td><td><span class="tag live">Papers</span></td></tr>
         <tr><td>Passwords and account logins</td><td>Short ones go in key slices. Put a longer list in a file and seal it.</td><td><span class="tag live">Live</span></td></tr>
         <tr><td>Copies of wills, deeds and letters</td><td>Sealed papers, up to 20 MB each. Keep the originals elsewhere.</td><td><span class="tag live">Live</span></td></tr>
         <tr><td>Photos, writing and other files</td><td>Seal them the same way, one file at a time. That includes a document exported from <a href="https://bwriterx.com">bWriterX</a>.</td><td><span class="tag live">Live</span></td></tr>
@@ -291,7 +294,7 @@ footer{border-top:1px solid #121317;padding:40px 0 56px;color:var(--dim);font-si
 <section id="heirs">
   <div class="wrap">
     <h2>Has someone trusted you with this?</h2>
-    <p class="sub">You’ll need bWalletX. Nobody from bVaultX will ever ask for your slice, your plan file or your 12 words.</p>
+    <p class="sub">You’ll need bWalletX. Nobody from bVaultX, and nobody honest, will ask for your slice, your plan file or your 12 words, or offer to claim for you for a fee.</p>
     <div class="two">
       <div>
         <h3>You’re named as an heir</h3>
@@ -300,6 +303,7 @@ footer{border-top:1px solid #121317;padding:40px 0 56px;color:var(--dim);font-si
           <li><span><b>Keep the plan file they give you,</b> and keep your own wallet safe. Your claim is signed by your wallet.</span></li>
           <li><span><b>When the time comes, open the plan file there.</b> It tells you whether you can claim yet, and with whom.</span></li>
           <li><span><b>Claim together.</b> One heir starts and sends the claim to the other, who checks it and signs.</span></li>
+          <li><span><b>Tell the executor what you received.</b> Claiming doesn’t make the coins legally yours.</span></li>
         </ol>
       </div>
       <div>
@@ -311,7 +315,7 @@ footer{border-top:1px solid #121317;padding:40px 0 56px;color:var(--dim);font-si
         </ol>
       </div>
     </div>
-    <p style="margin:40px 0 0"><a class="btn btn-gold" href="https://web.bwalletx.com/m/btrust">Open bWalletX to claim</a></p>
+    <p style="margin:40px 0 0"><a class="btn btn-ghost" href="https://web.bwalletx.com/m/btrust">Open bWalletX to claim <span class="tag soon">Testing</span></a></p>
   </div>
 </section>
 
@@ -319,6 +323,7 @@ footer{border-top:1px solid #121317;padding:40px 0 56px;color:var(--dim);font-si
   <div class="wrap">
     <h2>Before you rely on it.</h2>
     <ul class="limits">
+      <li><b>Set this up yourself</b>If anyone tells you who to name, to check in less, or to hand over a card, even family, stop and talk to someone independent.</li>
       <li><b>Slices have no waiting period</b>Any two people with slices can open the secret today. For a delay, use Passing on.</li>
       <li><b>Slices can’t be cancelled</b>Old slices keep working, and they open every secret and paper you sealed with that same set. If you change who you trust, make a new set, seal everything again and ask for the old cards back.</li>
       <li><b>Missing your check-in counts</b>The lock can’t tell why you went quiet. Choose a gap you’ll never miss by accident, and set yourself a reminder. Only a check-in resets the clock: using your wallet for other things doesn’t. Each lock needs its own and costs a small network fee.</li>
@@ -349,13 +354,13 @@ footer{border-top:1px solid #121317;padding:40px 0 56px;color:var(--dim);font-si
     <ul class="status">
       <li><span class="tag live">Live</span><p><b>Lock until a date.</b> BSV, all at once or spread out, up to about ten years. BSV-21 tokens too. <span class="where">bWalletX › Lock</span></p></li>
       <li><span class="tag live">Live</span><p><b>Lock receipts you can check.</b> An optional public receipt, checked against the chain. <span class="where"><a href="https://bwalletx.com/lock/verify">bwalletx.com/lock/verify</a></span></p></li>
-      <li><span class="tag soon">Testing</span><p><b>Passing on.</b> Lock BSV for three heirs (the people you name; not a legal term), check in, or take it back. <span class="where">bWalletX › bTrust</span></p></li>
+      <li><span class="tag soon">Testing</span><p><b>Passing on.</b> Lock BSV for three heirs (the people you name; not a legal term), check in, or take it back. <span class="where">bWalletX › bTrust (the menu name; it isn’t a legal trust)</span></p></li>
       <li><span class="tag soon">Testing</span><p><b>Heirs claim from their own bWalletX,</b> two together, or the first heir alone after six more months. It’s new: tested in software, but not yet from start to finish with real money.</p></li>
       <li><span class="tag live">Live</span><p><b>Key slices.</b> Two of three, or your own split up to 16, as QR codes and text.</p></li>
       <li><span class="tag live">Live</span><p><b>Sealed papers.</b> Files up to 20 MB, opened with your slices.</p></li>
       <li><span class="tag live">Live</span><p><b>Find your locks again</b> from your recovery phrase, without the plan file.</p></li>
       <li><span class="tag soon">Coming</span><p><b>Tokens, ordinals and collectibles for heirs.</b></p></li>
-      <li><span class="tag soon">Coming</span><p><b>Storage paid from your own lock.</b> Lock BSV, and it pays for your files on <a href="https://bdrivex.com">bDriveX</a> month by month.</p></li>
+      <li><span class="tag soon">Coming</span><p><b>Storage paid from your own lock.</b> Your files on <a href="https://bdrivex.com">bDriveX</a>, paid month by month from your lock.</p></li>
       <li><span class="tag soon">Coming</span><p><b>Look up an heir by their paymail,</b> with no key to copy and paste.</p></li>
       <li><span class="tag soon">Coming</span><p><b>Paper fingerprints on chain,</b> to prove a document hasn’t changed.</p></li>
       <li><span class="tag soon">Coming</span><p><b>An extra key holder you choose,</b> such as your own solicitor.</p></li>
@@ -390,7 +395,8 @@ footer{border-top:1px solid #121317;padding:40px 0 56px;color:var(--dim);font-si
   </div>
 </footer>
 <script src="/dates.js"></script>
-<script src="/vendor/bwalletx-connect/bwalletx-connect-0.9.6.global.js" integrity="sha384-JrKn6rkN1OZdks1REhAFsoneBi8zSLiwgQm3P+s6CSuhhu5HPenFkKMbSnUS8FPU"></script>
+<script src="https://connect.bwalletx.com/v0.9/connect.js" crossorigin="anonymous"></script>
+<script src="/connect-backup.js"></script>
 <script src="/bwx-connect.js"></script>
 </body>
 </html>
