@@ -209,7 +209,9 @@
 
   // This computer's bWalletX said yes to a request that was given up. Nothing here uses the answer, so bWalletX is told
   // the site isn't connected to it, unless the person has asked it again since.
-  function tooLate() {
+  // A phone that had paired is forgotten, unless another pairing has taken its place.
+  function tooLate(w, v) {
+    if (v) { if (paired() === v && via !== v && w.forget) Promise.resolve(w.forget()).catch(() => {}); return; }
     if (busy || via === '') return;
     try { window.postMessage({ type: 'bwallet:disconnect' }, location.origin); } catch {}
   }
@@ -226,7 +228,8 @@
     cancel = () => { cancelled = true; turn++; try { modal && (modal.stop || modal.close)(); } catch {} busy = false; slow = false; cancel = null; clearTimeout(slowTimer); draw(); };
     busy = true; slow = false; label = 'Opening your wallet…'; draw(); quiet(); // says something at once, before any await
     const onStatus = (st) => say(st === 'pairing' ? SCAN : st === 'finding' ? 'Opening your wallet…' : 'Approve in bWalletX…');
-    if (SIGNIN) try { localStorage.removeItem(`${SIGNIN}:where`); } catch {} // a sign-in on another page that was given up: this one stays here
+    // A sign-in on another page that was given up: this one stays here. Nor is one kept from a wallet connected before.
+    if (SIGNIN) try { localStorage.removeItem(`${SIGNIN}:where`); sessionStorage.removeItem(`${SIGNIN}:signed`); } catch {}
     try {
       // A phone paired before that never answered: a new link opens bWalletX, the old pairing would only wait for it.
       const p = paired(), s = saved();
@@ -254,11 +257,11 @@
         const r = await C.connectBwalletX({ pairing: modal, onStatus });
         w = r.wallet; v = r.method === 'pairing' ? paired() : '';
       }
-      if (cancelled) return;
+      if (cancelled) return v ? tooLate(w, v) : undefined; // a wallet on this computer hasn't been asked anything yet
       if (v && touch) { connected(w, v); learn(w, v, SETTLE); return; } // its bWalletX is behind this page now, and can't answer
       say('Approve in bWalletX…');
       const { publicKey } = await w.getPublicKey({ identityKey: true });
-      if (cancelled) { if (!v) tooLate(); return; }
+      if (cancelled) return tooLate(w, v);
       if (!v) seen();
       connected(w, v, publicKey);
     } catch (e) {
