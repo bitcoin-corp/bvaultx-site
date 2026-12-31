@@ -168,13 +168,16 @@
     const m = C.pairingModal({ title: 'Connect bWalletX' });
     if (hand) return m;
     const onLink = m.onLink;
-    let box = null, stopped = false;
-    // As its Cancel button does: ends the pairing too, so a phone that scans late connects nothing.
-    m.stop = () => { stopped = true; const b = box && [...box.querySelectorAll('.bwx-row button')].pop(); if (b) b.click(); };
+    // stop() ends the pairing itself, not only its sheet, so a phone that scans late connects nothing. The sheet's own
+    // Cancel ends it the same way.
+    const end = new AbortController();
+    if (m.signal) m.signal.addEventListener('abort', () => end.abort());
+    m.signal = end.signal;
+    m.stop = () => { end.abort(); m.close(); };
     m.onLink = (link) => {
       onLink(link);
-      box = [...document.querySelectorAll('.bwx-ov > .bwx-box')].pop();
-      if (stopped) return m.stop(); // given up before the QR was ready
+      const box = [...document.querySelectorAll('.bwx-ov > .bwx-box')].pop();
+      if (end.signal.aborted) return m.close(); // given up before the QR was ready
       if (!box || !box.querySelector('.bwx-qr')) return;
       box.parentNode.classList.add('bwxc-sheet');
       const p = box.querySelector('p');
